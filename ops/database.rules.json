@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ai30": {
+      "records": {
+        "$code": {
+          ".read": "root.child('ai30/access').child($code).val() === true",
+          "$lesson": {
+            "$event": {
+              ".write": "root.child('ai30/access').child($code).val() === true && $lesson.matches(/^(0[1-9]|[12][0-9]|30)$/) && $event.matches(/^(scene[0-3]|mission)$/) && newData.val() === true"
+            }
+          }
+        }
+      }
+    }
+  }
+}
